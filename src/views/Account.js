@@ -99,7 +99,7 @@ export default function Account() {
   const classes = useStyle()
 
   return (
-    <Box sx={{ display: 'flex' }}>
+    <Box  sx={{ display: 'flex' }}>
       <CssBaseline />
       <Appbar
       name1="Gestion de stock"

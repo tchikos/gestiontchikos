@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { styled, useTheme } from '@mui/material/styles';
-import {Box, Grid} from '@mui/material';
+import {Box, Grid, Button} from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 import MuiAppBar from '@mui/material/AppBar';
 
@@ -113,17 +113,19 @@ export default function Accueil() {
         person="Client"
         titre="Comptoir de vente"/>
         </Grid>
-        <Grid container spacing={2}>
+        <Grid container spacing={1}>
           <Grid item xs={8}>
             <Table/>
             <br/>
             <InfoButtons />
           </Grid>
-          {/** 
+          
           <Grid item xs={4}>
             <Tableinfo />
+            <br/>
+            
           </Grid>
-          */}
+          
         </Grid>
               
         
