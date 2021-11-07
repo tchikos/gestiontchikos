@@ -8,15 +8,23 @@ import {
 } from "react-router-dom";
 import Accueil from './views/Accueil';
 import Login from './components/Login';
+import Account from './views/Account';
+import Achat from './views/Achat';
 
 function App() {
   return (
     <div className="App">
     <Router>
-      <Switch>      
+      <Switch>  
+          <Route path="/account">
+            <Account />
+          </Route>     
           <Route path="/login">
             <Login />
           </Route>   
+          <Route path="/vente">
+            <Achat />
+          </Route>
           <Route path="/">
             <Accueil />
           </Route>
