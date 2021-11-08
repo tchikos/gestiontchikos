@@ -6,10 +6,12 @@ import {
   Route,
   
 } from "react-router-dom";
-import Accueil from './views/Accueil';
+
+import Accueil from './views/Vente/Accueil';
 import Login from './components/Login';
 import Account from './views/Account';
-import Achat from './views/Achat';
+import Achat from './views/Achat/Achat';
+import Stock from './views/Stock/Stock';
 
 function App() {
   return (
@@ -24,6 +26,9 @@ function App() {
           </Route>   
           <Route path="/vente">
             <Achat />
+          </Route>
+          <Route path="/stock">
+            <Stock />
           </Route>
           <Route path="/">
             <Accueil />

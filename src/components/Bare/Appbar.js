@@ -17,8 +17,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ListItem from '@mui/material/ListItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import InboxIcon from '@mui/icons-material/MoveToInbox';
-import MailIcon from '@mui/icons-material/Mail';
+
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 
@@ -102,20 +101,20 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 const useStyle = makeStyles({
     btnmenu: {
       
-       marginLeft:'10px',
-       fontFamily:'Quicksand',
-       fontWeight: 'Bold',
-       backgroundColor:'#F5F5F5',
-       border: '2px solid black',
-       color:"black",
+       marginLeft:'10px !important',
+       fontFamily:'Quicksand !important',
+       fontWeight: 'Bold !important',
+       backgroundColor:'#F5F5F5 !important',
+       border: '2px solid black !important',
+       color:"black !important",
        '&:hover' :{
-           backgroundColor:'rgb(232, 219, 201)',
-           boxShadow:'2px 5px'
+           backgroundColor:'rgb(232, 219, 201)  !important',
+           boxShadow:'2px 5px  !important'
        }
     },
     link: {
-      textDecoration:'none',
-      color:'black'
+      textDecoration:'none  !important',
+      color:'black  !important'
     }
     })
 
@@ -202,7 +201,7 @@ export default function Appbar(props) {
         {/**
           {['Gestion de stock', 'Gestion achat', 'Gestion de vente','Gestion des comptes'].map((text, index) => (
             */}
-            <Link  className={classes.link}>
+            <Link  to="/stock" className={classes.link}>
             <ListItem button >
               <ListItemIcon>
                 <GridViewIcon/> 

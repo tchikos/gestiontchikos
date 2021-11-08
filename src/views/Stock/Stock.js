@@ -1,17 +1,18 @@
 import * as React from 'react';
 import { styled, useTheme } from '@mui/material/styles';
-import {Box, Grid, Button} from '@mui/material';
+import {Box, Grid} from '@mui/material';
 import MuiDrawer from '@mui/material/Drawer';
 import MuiAppBar from '@mui/material/AppBar';
+import { makeStyles } from '@mui/styles';
 
 import CssBaseline from '@mui/material/CssBaseline';
 
-import Table from '../components/Table/Table';
-import InfoButtons from '../components/Bare/InfoButtons';
-import Tableinfo from '../components/Table/Tableinfo'
-import Appbar from '../components/Bare/Appbar';
-import Titre from '../components/Bare/Titre'
-import Information from '../components/Bare/Information';
+
+import InfoButtons from '../../components/Bare/InfoButtons';
+import Appbar from '../../components/Bare/Appbar';
+import Titre from '../../components/Bare/Titre'
+import TableAccount from '../../components/Table/TableAccount'
+
 
 
 const drawerWidth = 240;
@@ -81,54 +82,51 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
   }),
 );
 
-export default function Accueil() {
+
+
+
+const useStyle = makeStyles({
+    info: {
+        
+       padding:'10px',
+       marginTop:"8px",
+             
+    },
+    
+    })
+export default function Stock() {
  
+  const classes = useStyle()
 
   return (
-    <Box sx={{ display: 'flex' }}>
+    <Box  sx={{ display: 'flex' }}>
       <CssBaseline />
-      <Appbar 
+      <Appbar
       name1="Gestion de stock"
       name2="gestion d'achat" 
       name3="gestion de vente" 
-      name4="Gestion des comptes" 
+      name4="Gestion des comptes"
       name5="Retour"
       name6="Déconnecter"
-      btn1= "Bon de commande" 
-      btn2="Bon de livraison"
-      btn3="Bon de route"
-      btn4="Facture Proforma"
-      btn5="Liste des bons"
 
-      />
-      <Box component="main" sx={{ flexGrow: 1, p: 0,  }}>
+      btn1="Rayons"
+      btn2="clients" 
+       />
+      <Box component="main" sx={{ flexGrow: 1, p: 0 }}>
         <DrawerHeader />
         
         <div>
         <Grid >
-        <Titre name="Gestion de vente"/>
+        <Titre name='Gestion de stock'/>
         </Grid>
+        <Grid>         
+            <TableAccount  header=" Liste des produits"/>       
+          
+        </Grid>
+              <br/>
         <Grid>
-        <Information 
-        person="Client"
-        titre="Comptoir de vente"/>
+          <InfoButtons/>
         </Grid>
-        <Grid container spacing={1}>
-          <Grid item xs={8}>
-            <Table/>
-            <br/>
-            <InfoButtons />
-          </Grid>
-          
-          <Grid item xs={4}>
-            <Tableinfo />
-            <br/>
-            
-          </Grid>
-          
-        </Grid>
-              
-        
         </div>
 
 

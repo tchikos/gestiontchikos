@@ -41,7 +41,7 @@ const rows = [
 
 const useStyle = makeStyles({
     card: {
-       height: 400,
+       height: 500,
        width: '100%',
        border:'3px ',
        borderRadius:'25px',
@@ -50,17 +50,17 @@ const useStyle = makeStyles({
     
     })
 
-export default function DataTable() {
+export default function DataTable(props) {
 
     const classes = useStyle()
 
   return (
     <Card className={classes.card}>
-    <h1 > Liste des comptes </h1>
+    <h1 > {props.header} </h1>
       <DataGrid
         rows={rows}
         columns={columns}
-        pageSize={5}
+        pageSize={6}
         rowsPerPageOptions={[5]}
         checkboxSelection
       />

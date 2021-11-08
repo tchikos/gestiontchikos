@@ -120,7 +120,7 @@ export default function Account() {
         <Titre name='Gestion des Comptes'/>
         </Grid>
         <Grid>         
-            <TableAccount/>       
+            <TableAccount  header=" Liste des comptes"/>       
           
         </Grid>
               <br/>
