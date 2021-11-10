@@ -2,26 +2,15 @@ import * as React from 'react';
 import {Alert, Grid} from '@mui/material/';
 import Stack from '@mui/material/Stack';
 import { makeStyles } from '@mui/styles';
+import Titrecss from '../../assets/js/Components/Bar/Titrecss';
 
-const useStyle = makeStyles({
-    titre: {
-        justifyContent:'center',
-        fontFamily:'Quicksand',
-       fontWeight: 'Bold',
-       fontSize:'20px',
-       backgroundColor:'#E5E8E8',
-       padding:'1   0px',
-       marginTop:"8px",
-             
-    },
-    
-    })
+const useStyle = makeStyles(Titrecss)
 
 
 
 export default function Titre(props) {
 
-    const classes = useStyle()
+    const classes = useStyle(Titrecss)
 
   return (
     <Grid sx={{ width: '100%' }}>

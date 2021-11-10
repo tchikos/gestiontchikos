@@ -12,6 +12,7 @@ import InfoButtons from '../../components/Bare/InfoButtons';
 import Appbar from '../../components/Bare/Appbar';
 import Titre from '../../components/Bare/Titre'
 import TableAccount from '../../components/Table/TableAccount'
+import Stockcss from '../../assets/js/views/Stockcss';
 
 
 
@@ -85,18 +86,10 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 
 
-const useStyle = makeStyles({
-    info: {
-        
-       padding:'10px',
-       marginTop:"8px",
-             
-    },
-    
-    })
+const useStyle = makeStyles(Stockcss)
 export default function Stock() {
  
-  const classes = useStyle()
+  const classes = useStyle(Stockcss)
 
   return (
     <Box  sx={{ display: 'flex' }}>
@@ -110,7 +103,7 @@ export default function Stock() {
       name6="Déconnecter"
 
       btn1="Rayons"
-      btn2="clients" 
+      btn2="" 
        />
       <Box component="main" sx={{ flexGrow: 1, p: 0 }}>
         <DrawerHeader />

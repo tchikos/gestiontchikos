@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import Card from '@mui/material/Card';
+import Tableinfocss from '../../assets/js/Components/Table/Tableinfocss';
 
 import { makeStyles } from '@mui/styles';
 
@@ -39,20 +40,11 @@ const rows = [
   { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
 ];
 
-const useStyle = makeStyles({
-    card: {
-       height: 500,
-       width: '100%',
-       border:'3px ',
-       borderRadius:'25px',
-             
-    },
-    
-    })
+const useStyle = makeStyles(Tableinfocss);
 
 export default function DataTable(props) {
 
-    const classes = useStyle()
+    const classes = useStyle(Tableinfocss)
 
   return (
     <Card className={classes.card}>
