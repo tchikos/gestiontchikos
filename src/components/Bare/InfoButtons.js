@@ -16,7 +16,7 @@ export default function Info() {
     const classes = useStyle(Infobuttonscss)
 
   return (
-   <Grid container >
+   <Grid container className={classes.bare}>
         <Grid item xs={3}>
             <Button variant="contained" className={classes.btnadd}> 
             <AddCircleOutlineIcon className={classes.icon}/>

@@ -3,7 +3,7 @@
 const Tableinfocss = {
 
     card: {
-        height: '500px !important ' ,
+        height: '450px !important ' ,
         width: '100% !important',
         border:'3px !important',
         borderRadius:'15px  !important',}

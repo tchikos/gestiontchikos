@@ -49,7 +49,7 @@ export default function DataTable(props) {
   return (
     <Card className={classes.card}>
     <h1 > {props.header} </h1>
-      <DataGrid
+      <DataGrid 
         rows={rows}
         columns={columns}
         pageSize={6}

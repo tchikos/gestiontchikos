@@ -30,7 +30,9 @@ const Infobuttonscss = {
         '&:hover': {
             backgroundColor :'rgb(194, 204, 214) !important',
             color :'black !important'
-        } 
-    }
+        } ,
+    },
+    
+   
 }
 export default Infobuttonscss
