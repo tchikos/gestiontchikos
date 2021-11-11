@@ -172,9 +172,9 @@ export default function Appbar(props) {
           
         </Toolbar>
       </AppBar>
-      <Drawer variant="permanent" open={open}>
-        <DrawerHeader>
-          <IconButton onClick={handleDrawerClose}>
+      <Drawer variant="permanent" open={open} >
+        <DrawerHeader >
+          <IconButton onClick={handleDrawerClose} style={{marginRight:'10%'}}>
           Bienvenue
             {theme.direction === 'rtl' ? <ChevronRightIcon /> : <ChevronLeftIcon />}
           </IconButton>
@@ -189,7 +189,7 @@ export default function Appbar(props) {
               <ListItemIcon>
                 <GridViewIcon/> 
               </ListItemIcon>
-              <ListItemText primary={props.name1} />
+              <ListItemText primary={props.name1}  />
             </ListItem>
             </Link>
 
@@ -226,12 +226,12 @@ export default function Appbar(props) {
         {/**
           {['Gestion de stock', 'Gestion achat', 'Gestion de vente','Gestion des comptes'].map((text, index) => (
             */}
-            <Link  className={classes.link}>
+            <Link  className={classes.link} >
             <ListItem button >
               <ListItemIcon>
                 <ArrowBackIcon/> 
               </ListItemIcon>
-              <ListItemText primary={props.name5} />
+              <ListItemText primary={props.name5}  />
             </ListItem>
             </Link>
 

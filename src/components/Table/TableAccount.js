@@ -52,7 +52,7 @@ export default function DataTable(props) {
       <DataGrid 
         rows={rows}
         columns={columns}
-        pageSize={6}
+        pageSize={9}
         rowsPerPageOptions={[5]}
         checkboxSelection
       />
