@@ -38,11 +38,11 @@ const rows = [
 
 export default function Table() {
   return (
-    <div style={{ height: 400, width: '100%' }}>
+    <div style={{ height: 370, width: '100%' }}>
       <DataGrid
         rows={rows}
         columns={columns}
-        pageSize={5}
+        
         rowsPerPageOptions={[5]}
         checkboxSelection
       />

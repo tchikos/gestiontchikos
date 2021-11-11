@@ -193,7 +193,7 @@ export default function Appbar(props) {
             </ListItem>
             </Link>
 
-            <Link to="/vente" className={classes.link}>
+            <Link to="/achat" className={classes.link}>
             <ListItem button >
               <ListItemIcon>
                 <AddShoppingCartIcon/> 

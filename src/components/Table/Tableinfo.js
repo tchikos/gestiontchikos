@@ -12,7 +12,7 @@ text: {
    marginTop:'-10px'
 },
 valider :{
-  marginTop: "30px"
+  marginTop: "0px"
 }
 })
 

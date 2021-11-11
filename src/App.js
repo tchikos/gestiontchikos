@@ -24,7 +24,7 @@ function App() {
           <Route path="/login">
             <Login />
           </Route>   
-          <Route path="/vente">
+          <Route path="/achat">
             <Achat />
           </Route>
           <Route path="/stock">

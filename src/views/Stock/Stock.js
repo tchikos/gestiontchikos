@@ -118,7 +118,7 @@ export default function Stock() {
         </Grid>
               <br/>
         <Grid>
-          <InfoButtons/>
+          <InfoButtons titremodal="produit"/>
         </Grid>
         </div>
 
