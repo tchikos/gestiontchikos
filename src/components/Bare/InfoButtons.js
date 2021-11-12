@@ -10,6 +10,7 @@ import { makeStyles } from '@mui/styles';
 import Infobuttonscss from '../../assets/js/Components/Bar/Infobuttoncss';
 
 import Modal from '@mui/material/Modal';
+import Produit from '../../views/Stock/Produit';
 
 const style = {
   position: 'absolute',
@@ -40,21 +41,20 @@ export default function Info(props) {
             <Button variant="contained" className={classes.btnadd} onClick={handleOpen} > 
             <AddCircleOutlineIcon className={classes.icon}/>
             Ajouter </Button>
-            {/**
+           
             <Modal
+            
                 open={open}
                 onClose={handleClose}
                 aria-labelledby="modal-modal-title"
                 aria-describedby="modal-modal-description"
                 >
-                <Box sx={style}>
-                    <Typography id="modal-modal-title" variant="h5" component="h4" textAlign='center'>
-                    Ajouter un {props.titremodal}
-                    </Typography>
-                    
-                </Box>
+                
+                   
+                    {props.comp}
+                
             </Modal>
-            */}
+            
         </Grid>
         <Grid item xs={3}>
             <Button variant="contained" className={classes.btnupdate}>

@@ -13,7 +13,7 @@ import Appbar from '../../components/Bare/Appbar';
 import Titre from '../../components/Bare/Titre'
 import TableAccount from '../../components/Table/TableAccount'
 import Stockcss from '../../assets/js/views/Stockcss';
-
+import Produit from './Produit'
 
 
 const drawerWidth = 240;
@@ -92,6 +92,7 @@ export default function Stock() {
   const classes = useStyle(Stockcss)
 
   return (
+
     <Box  sx={{ display: 'flex' }}>
       <CssBaseline />
       <Appbar
@@ -118,12 +119,13 @@ export default function Stock() {
         </Grid>
               <br/>
         <Grid>
-          <InfoButtons titremodal="produit"/>
+          <InfoButtons  comp={<Produit  /> }/>
         </Grid>
         </div>
 
 
       </Box>
     </Box>
+    
   );
 }

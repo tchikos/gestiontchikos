@@ -9,7 +9,7 @@ import {
 
 import Accueil from './views/Vente/Accueil';
 import Login from './components/Login';
-import Account from './views/Account';
+import Account from './views/comptes/Account';
 import Achat from './views/Achat/Achat';
 import Stock from './views/Stock/Stock';
 

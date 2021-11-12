@@ -6,14 +6,15 @@ import MuiAppBar from '@mui/material/AppBar';
 
 import CssBaseline from '@mui/material/CssBaseline';
 
-import Table from '../components/Table/Table';
-import InfoButtons from '../components/Bare/InfoButtons';
-import Tableinfo from '../components/Table/Tableinfo'
-import Appbar from '../components/Bare/Appbar';
-import Titre from '../components/Bare/Titre'
-import TableAccount from '../components/Table/TableAccount'
+import Table from '../../components/Table/Table';
+import InfoButtons from '../../components/Bare/InfoButtons';
+import Tableinfo from '../../components/Table/Tableinfo'
+import Appbar from '../../components/Bare/Appbar';
+import Titre from '../../components/Bare/Titre'
+import TableAccount from '../../components/Table/TableAccount'
 import { makeStyles } from '@mui/styles';
-
+  
+import Comptes from './Comptes'
 
 const drawerWidth = 240;
 
@@ -125,7 +126,7 @@ export default function Account() {
         </Grid>
               <br/>
         <Grid>
-          <InfoButtons/>
+          <InfoButtons  comp={<Comptes />}/>
         </Grid>
         </div>
 
