@@ -1,9 +1,9 @@
 import * as React from 'react';
-import {Grid , TextField, Card, InputLabel ,FormControl ,NativeSelect } from '@mui/material/';
+import {Grid , TextField, Card,  } from '@mui/material/';
 
 
 import { makeStyles } from '@mui/styles';
-import { padding } from '@mui/system';
+
 
 const useStyle = makeStyles({
 prixt: {
@@ -34,7 +34,7 @@ export default function Information(props) {
   return (
     <Grid container spacing={2} sx={{paddingLeft:1}}>
     <Grid item xs={2}>
-        <Card className="info" className={classes.cardinfo}>
+        <Card  className={classes.cardinfo}>
             <div>
               <strong> {props.person} : </strong>
             </div>
@@ -43,7 +43,7 @@ export default function Information(props) {
     </Grid>
     <Grid item xs={2}>
                     
-         <Card className="info" className={classes.cardinfo}>
+         <Card  className={classes.cardinfo}>
             <div>
               <strong> Date et heure : </strong>
             </div>

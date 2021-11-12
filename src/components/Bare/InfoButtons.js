@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Grid from '@mui/material/Grid';
-import { Button, Box, Typography, TextField} from '@mui/material';
+import { Button,} from '@mui/material';
 import PrintIcon from '@mui/icons-material/Print';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
@@ -10,20 +10,9 @@ import { makeStyles } from '@mui/styles';
 import Infobuttonscss from '../../assets/js/Components/Bar/Infobuttoncss';
 
 import Modal from '@mui/material/Modal';
-import Produit from '../../views/Stock/Produit';
 
-const style = {
-  position: 'absolute',
-  top: '20%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  width: '70%',
-  bgcolor: 'background.paper',
-  border: '2px solid #000',
-  boxShadow: 24,
-  p: 4,
-  
-};
+
+
 
 const useStyle = makeStyles(Infobuttonscss)
 
@@ -43,7 +32,7 @@ export default function Info(props) {
             Ajouter </Button>
            
             <Modal
-            
+                
                 open={open}
                 onClose={handleClose}
                 aria-labelledby="modal-modal-title"
