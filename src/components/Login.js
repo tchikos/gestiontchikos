@@ -13,14 +13,15 @@ import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
+import login from '../assets/images/login.png'
 
 
 function Copyright(props) {
   return (
     <Typography variant="body2" color="text.secondary" align="center" {...props}>
       {'Copyright © '}
-      <Link color="inherit" href="https://www.instagram.com/dr.abdou.k/?hl=fr">
-        Chevalley Dental Clinic
+      <Link color="inherit" href="">
+        Gestion de stock
       </Link>{' '}
       {new Date().getFullYear()}
       {'.'}
@@ -55,11 +56,11 @@ export default function SignIn() {
         >
           <Avatar
             alt="Dr"
-            
-            sx={{ width: 90, height: 90 }}
+            src={login}
+            sx={{ width: 130, height: 130 }}
           />
           <Typography component="h1" variant="h5">
-            Sign in
+            Login 
           </Typography>
           <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
             <TextField
@@ -67,7 +68,7 @@ export default function SignIn() {
               required
               fullWidth
               id="email"
-              label="Email Address"
+              label=" Addresse Email "
               name="email"
               autoComplete="email"
               autoFocus
@@ -92,12 +93,13 @@ export default function SignIn() {
               variant="contained"
               sx={{ mt: 3, mb: 2 }}
             >
-              Sign In
+               Connecter
             </Button>
+            {/**
             <Grid container>
               <Grid item xs>
                 <Link href="#" variant="body2">
-                  Forgot password?
+                Mot de passe oublié
                 </Link>
               </Grid>
               <Grid item>
@@ -106,6 +108,7 @@ export default function SignIn() {
                 </Link>
               </Grid>
             </Grid>
+            */}
           </Box>
         </Box>
         <Copyright sx={{ mt: 8, mb: 4 }} />
