@@ -7,14 +7,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Link from '@mui/material/Link';
 import Grid from '@mui/material/Grid';
-import Box from '@mui/material/Box';
+import {Box,Card} from '@mui/material/';
 
 import Typography from '@mui/material/Typography';
 import Container from '@mui/material/Container';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 import login from '../assets/images/login.png'
-
+import  bg from '../assets/images/bg-login.png'
 
 function Copyright(props) {
   return (
@@ -43,10 +43,10 @@ export default function SignIn() {
   };
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} >
       <Container component="main" maxWidth="xs">
         <CssBaseline />
-        <Box
+        <Card style={{padding:"10px"}}
           sx={{
             marginTop: 8,
             display: 'flex',
@@ -110,8 +110,9 @@ export default function SignIn() {
             </Grid>
             */}
           </Box>
-        </Box>
-        <Copyright sx={{ mt: 8, mb: 4 }} />
+          <Copyright sx={{ mt: 8, mb: 4 }} />
+        </Card>
+       
       </Container>
     </ThemeProvider>
   );
