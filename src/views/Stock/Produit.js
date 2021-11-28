@@ -39,7 +39,7 @@ mutation createProduct ($reference:String! $name:String! $description:String! $q
 const useStyle = makeStyles(Produitcss)
 export default function Produit(props) {
  
-  const [addProd , { data, error}] = useMutation(ADD_PRODUIT);
+  const [addProd ] = useMutation(ADD_PRODUIT);
   const [formData, setFormData] = React.useState({
     reference :null,
     name: null,
