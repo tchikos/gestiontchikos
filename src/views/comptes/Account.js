@@ -17,6 +17,20 @@ import Comptes from './Comptes'
 
 
 
+import {
+  ApolloClient,
+  InMemoryCache,
+  ApolloProvider,
+  useQuery,
+  gql
+} from "@apollo/client";
+
+
+const client = new ApolloClient({
+  uri: 'https://business-manager-service.azurewebsites.net/graphql?fbclid=IwAR0rSY7f2xB2BcZ9sEHqSOcOWQWeeIyF0fImB3UKJn-4258Q6ZSMChWWkME',
+  cache: new InMemoryCache()
+});
+
 
 const DrawerHeader = styled('div')(({ theme }) => ({
   display: 'flex',
@@ -57,9 +71,10 @@ export default function Account() {
         <Grid >
         <Titre name='Gestion des Comptes'/>
         </Grid>
-        <Grid>         
+        <Grid>   
+        <ApolloProvider client={client}>
             <TableAccount  header=" Liste des comptes"/>       
-          
+        </ApolloProvider>
         </Grid>
               <br/>
         <Grid>

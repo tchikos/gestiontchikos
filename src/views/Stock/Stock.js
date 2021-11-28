@@ -17,6 +17,19 @@ import Produit from './Produit'
 
 
 
+import {
+  ApolloClient,
+  InMemoryCache,
+  ApolloProvider,
+  useQuery,
+  gql
+} from "@apollo/client";
+
+
+const client = new ApolloClient({
+  uri: 'https://business-manager-service.azurewebsites.net/graphql?fbclid=IwAR0rSY7f2xB2BcZ9sEHqSOcOWQWeeIyF0fImB3UKJn-4258Q6ZSMChWWkME',
+  cache: new InMemoryCache()
+});
 
 
 const DrawerHeader = styled('div')(({ theme }) => ({
@@ -62,9 +75,10 @@ export default function Stock() {
         <Grid >
         <Titre name='Gestion de stock'/>
         </Grid>
-        <Grid>         
+        <Grid>       
+        <ApolloProvider client={client} >  
             <TableAccount  header=" Liste des produits"/>       
-          
+          </ApolloProvider>
         </Grid>
               <br/>
         <Grid>
