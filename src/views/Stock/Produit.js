@@ -4,8 +4,7 @@ import { Container, Grid, Typography, TextField, Card, Button} from '@mui/materi
 
 import { makeStyles } from '@mui/styles';
 
-import {  
-  gql,
+import {    
   useMutation
 } from "@apollo/client";
 

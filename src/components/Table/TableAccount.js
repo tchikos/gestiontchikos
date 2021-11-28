@@ -6,9 +6,7 @@ import Tableinfocss from '../../assets/js/Components/Table/Tableinfocss';
 import { makeStyles } from '@mui/styles';
 
 import {
-
-  useQuery,
-  gql
+  useQuery,  
 } from "@apollo/client";
 
 
