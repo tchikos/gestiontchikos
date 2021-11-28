@@ -13,19 +13,7 @@ import {
 
 
 
-const GetAll_Produits = gql`
-query Query {
-  getProducts {
-    id
-    reference
-    name
-    quantity
-    unitPrice
-    discountPercent
-    description
-  }
-}
-`;
+import { GetAll_Produits } from '../../Graphql/Query';
 
 
 const columns = [
