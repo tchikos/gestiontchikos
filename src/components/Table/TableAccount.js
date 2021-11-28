@@ -68,14 +68,14 @@ export default function DataTable(props) {
 
   return (
     <div>  
-     <div style={{ height: 450, width: '100%' }}>
+     <div >
      <Card className={classes.card}>
      <h1 > {props.header} </h1>
       <DataGrid
         rows={ produits.data !== undefined && produits.data.getProducts.map((p) => ({ ...p, }))}
         columns={columns}
         
-        rowsPerPageOptions={[5]}
+        rowsPerPageOptions={[7]}
         checkboxSelection
       />
       </Card>
