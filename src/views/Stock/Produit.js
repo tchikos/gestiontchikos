@@ -4,19 +4,59 @@ import { Container, Grid, Typography, TextField, Card, Button} from '@mui/materi
 
 import { makeStyles } from '@mui/styles';
 
-
-
-
-
+import {  
+  gql,
+  useMutation
+} from "@apollo/client";
 
 import Produitcss from '../../assets/js/views/stock/Produitcss';
 
 
 
+const ADD_PRODUIT = gql`
+mutation Mutation {
+  createProduct (
+    product :{
+        reference: $reference
+        name: $name
+        
+       
+    }
+  ) {
+    id
+    reference
+    name
+    description
+    quantity
+    unitPrice
+    discountPercent        
+  }
+}
+`;
 
 const useStyle = makeStyles(Produitcss)
 export default function Produit(props) {
  
+  const [addProd , {data,error}] = useMutation(ADD_PRODUIT);
+  const [formData, setFormData] = React.useState({
+    reference :null,
+    name: null,
+    
+  });
+
+  function submit(e){
+    console.log("data", data)
+    e.preventDefault();
+    addProd({
+      variables:{
+        reference :formData.reference,
+        name : formData.name,
+      
+
+      }
+    })
+  }
+
   const classes = useStyle()
 
   return (
@@ -27,86 +67,50 @@ export default function Produit(props) {
         </Typography>
         <hr width="350px"/>
 
-        <form noValidate autoComplete="off">
+        <form onSubmit={(e)=> {submit(e)}}>
         
         <Grid container xs={12} spacing={2} >
         <Grid item xs={4} >
              <TextField
+                 onChange={(e) => {
+              setFormData({
+                ...formData,
+                reference: e.target.value
+              }
+              )
+            }
+            }
               margin="normal"
               required
               fullWidth
-              id="ref"
+              id="reference"
               label="reference"
-              name="ref"
+              name="reference"
               autoFocus
             />
         </Grid>
         <Grid item xs={4} >
              <TextField
+              onChange={(e) => {
+              setFormData({
+                ...formData,
+                name: e.target.value
+              }
+              )
+            }
+
+            }
               margin="normal"
               required
               fullWidth
-              id="description"
-              label="description "
-              name="description"              
+              id="name"
+              label="name "
+              name="name"              
               autoFocus
             />
-        </Grid>
-        <Grid item  xs={4}>
-             <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="quantité"
-              label="quantité "
-              name="quantité"             
-              autoFocus
-            />
-        </Grid>
-        <Grid item  xs={4}>
-             <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="prix unit"
-              label="prix unit "
-              name="prix unit"
-              autoFocus
-            />
-        </Grid>
-        <Grid item  xs={4}>
-             <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="remise"
-              label="remise "
-              name="remise"
-              autoFocus
-            />
-        </Grid>
-        <Grid item  xs={4}>
-             <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="Tax"
-              label="Tax"
-              name="Tax"
-              autoFocus
-            />
-        </Grid>
-        <Grid item  xs={4}>
-             <TextField
-              margin="normal"
-              required
-              fullWidth
-              id="Total"
-              label="Total"
-              name="Total"
-              autoFocus
-            />
-        </Grid>
+        </Grid>    
+           
+             
         </Grid>
 
         <Button 
@@ -118,6 +122,8 @@ export default function Produit(props) {
         </Button>
         
         </form>
+        
+     
         </Card>
     </Container>
   );

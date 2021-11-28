@@ -28,9 +28,6 @@ query Query {
 `;
 
 
-
-
-
 const columns = [
   { field: 'id', headerName: 'id', width: 220 },
   { field: 'reference', headerName: 'reference', width: 130 },  
@@ -47,9 +44,9 @@ const useStyle = makeStyles(Tableinfocss);
 export default function DataTable(props) {
   const classes = useStyle(Tableinfocss)
 
-  const { loading, error, data } = useQuery(GetAll_Produits);
+  const produits = useQuery(GetAll_Produits);
  
-  if (loading) {
+  if (produits.loading) {
     return (
       <div> 
         <p>
@@ -58,7 +55,7 @@ export default function DataTable(props) {
       </div>
     )
   }
-  if (error) {
+  if (produits.error) {
     return(
       <div>
         <p>
@@ -70,56 +67,19 @@ export default function DataTable(props) {
     
 
   return (
-    <div>
+    <div>  
      <div style={{ height: 450, width: '100%' }}>
      <Card className={classes.card}>
      <h1 > {props.header} </h1>
       <DataGrid
-        rows={ data !== undefined && data.getProducts.map((p) => ({ ...p, }))}
+        rows={ produits.data !== undefined && produits.data.getProducts.map((p) => ({ ...p, }))}
         columns={columns}
         
         rowsPerPageOptions={[5]}
         checkboxSelection
       />
       </Card>
-    </div>
-    {/**
-      <table>
-  <tr>
-    <th>id:</th>
-    <th>reference</th>
-    <th>Country</th>
-  </tr>
-  <tr>
-    <td>{
-          data != undefined && data.getProducts.map((product) =>{
-            return <div>
-           {product.id} 
-            
-            </div>
-          })
-        }</td>
-    <td>{
-          data != undefined && data.getProducts.map((product) =>{
-            return <div>
-             {product.reference} 
-            
-            </div>
-          })
-        }</td>
-    <td>{
-          data != undefined && data.getProducts.map((product) =>{
-            return <div>
-             {product.name} 
-            
-            </div>
-          })
-        }</td>
-  </tr>
-  
-</table>
-*/}
-
+      </div>
     </div>
   );
 }
