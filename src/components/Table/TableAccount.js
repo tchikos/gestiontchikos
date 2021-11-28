@@ -6,18 +6,12 @@ import Tableinfocss from '../../assets/js/Components/Table/Tableinfocss';
 import { makeStyles } from '@mui/styles';
 
 import {
-  ApolloClient,
-  InMemoryCache,
-  ApolloProvider,
+
   useQuery,
   gql
 } from "@apollo/client";
 
 
-const client = new ApolloClient({
-  uri: 'https://business-manager-service.azurewebsites.net/graphql?fbclid=IwAR0rSY7f2xB2BcZ9sEHqSOcOWQWeeIyF0fImB3UKJn-4258Q6ZSMChWWkME',
-  cache: new InMemoryCache()
-});
 
 const GetAll_Produits = gql`
 query Query {
@@ -54,7 +48,7 @@ export default function DataTable(props) {
   const classes = useStyle(Tableinfocss)
 
   const { loading, error, data } = useQuery(GetAll_Produits);
-  console.log("data", data )
+ 
   if (loading) {
     return (
       <div> 
@@ -81,7 +75,7 @@ export default function DataTable(props) {
      <Card className={classes.card}>
      <h1 > {props.header} </h1>
       <DataGrid
-        rows={ data != undefined && data.getProducts.map((p) => ({ ...p, }))}
+        rows={ data !== undefined && data.getProducts.map((p) => ({ ...p, }))}
         columns={columns}
         
         rowsPerPageOptions={[5]}
