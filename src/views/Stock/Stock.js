@@ -82,7 +82,7 @@ export default function Stock() {
               <br/>
         <Grid>
         <ApolloProvider client={client} >  
-          <InfoButtons  comp={<Produit  /> }/>
+          <InfoButtons  comp={<Produit  /> }  compDelete= {<Produit/>} />
         </ApolloProvider>
         </Grid>
         </div>

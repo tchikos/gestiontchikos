@@ -25,3 +25,11 @@ mutation createProduct ($reference:String! $name:String! $description:String! $q
   }
 }
 `;
+
+
+export const DELETE_PRODUIT = gql`
+mutation DeleteProduct ($id: ID!) {
+  deleteProduct (
+         id: $id
+    )}
+`;

@@ -18,10 +18,19 @@ const useStyle = makeStyles(Infobuttonscss)
 
 
 export default function Info(props) {
-
+    // add button
     const [open, setOpen] = React.useState(false);
     const handleOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
+
+
+    // delete button
+    const [openD, setOpenD] = React.useState(false);
+    const handleOpenD = () => setOpenD(true);
+    const handleCloseD = () => setOpenD(false);
+
+    //Update button
+
     const classes = useStyle(Infobuttonscss)
 
   return (
@@ -49,14 +58,29 @@ export default function Info(props) {
             <Button variant="contained" className={classes.btnupdate}>
             <EditIcon className={classes.icon} />
              Modifier </Button>
+             
         </Grid>
         <Grid item xs={3} >
-            <Button variant="contained" className={classes.btndelete}> 
+            <Button variant="contained" className={classes.btndelete} onClick={handleOpenD}> 
            <DeleteIcon className={classes.icon} />
             Supprimer</Button>
+
+            <Modal
+                
+                open={openD}
+                onClose={handleCloseD}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+                >
+                
+                   
+                    {props.compDelete}
+                
+            </Modal>
+
         </Grid>
         <Grid item xs={3}>
-            <Button variant="contained" className={classes.btnprint}>
+            <Button variant="contained" className={classes.btnprint} >
             <PrintIcon className={classes.icon} />             
              Imprimer </Button>
         </Grid>

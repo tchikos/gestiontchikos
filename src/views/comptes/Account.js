@@ -10,7 +10,7 @@ import InfoButtons from '../../components/Bare/InfoButtons';
 
 import Appbar from '../../components/Bare/Appbar';
 import Titre from '../../components/Bare/Titre'
-import TableAccount from '../../components/Table/TableAccount'
+import TableComptes from '../../components/Table/TableComptes'
 
   
 import Comptes from './Comptes'
@@ -73,7 +73,7 @@ export default function Account() {
         </Grid>
         <Grid>   
         <ApolloProvider client={client}>
-            <TableAccount  header=" Liste des comptes"/>       
+            <TableComptes  header=" Liste des comptes"/>       
         </ApolloProvider>
         </Grid>
               <br/>

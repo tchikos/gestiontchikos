@@ -15,13 +15,13 @@ import { GetAll_Produits } from '../../Graphql/query/Query';
 
 
 const columns = [
-  { field: 'id', headerName: 'id', width: 220 },
-  { field: 'reference', headerName: 'reference', width: 130 },  
-  { field: 'name',headerName: 'name', width: 190, },
-  { field: 'quantity', headerName: 'quantity', width: 100 },
-  { field: 'unitPrice',headerName: 'unitPrice', width: 100, },
-  { field: 'discountPercent',headerName: 'discountPercent', width: 150, },
-  { field: 'description',headerName: 'description', width: 200, },
+  { field: 'id', headerName: 'Id', width: 220 },
+  { field: 'reference', headerName: 'Reference', width: 130 },  
+  { field: 'name',headerName: 'Name', width: 190, },
+  { field: 'quantity', headerName: 'Quantity', width: 100 },
+  { field: 'unitPrice',headerName: 'UnitPrice', width: 100, },
+  { field: 'discountPercent',headerName: 'DiscountPercent', width: 150, },
+  { field: 'description',headerName: 'Description', width: 200, },
 ];
 
 
@@ -54,12 +54,12 @@ export default function DataTable(props) {
 
   return (    
      <div >
-     <Card className={classes.card}>
      <h1 > {props.header} </h1>
+     <Card className={classes.card}>     
       <DataGrid
         rows={ produits.data !== undefined && produits.data.getProducts.map((p) => ({ ...p, }))}
         columns={columns}       
-        rowsPerPageOptions={[5]}
+        rowsPerPageOptions={[10]}
         checkboxSelection
       />
       </Card>

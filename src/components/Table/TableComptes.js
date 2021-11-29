@@ -6,105 +6,76 @@ import Tableinfocss from '../../assets/js/Components/Table/Tableinfocss';
 import { makeStyles } from '@mui/styles';
 
 import {
-  ApolloClient,
-  InMemoryCache,
-  ApolloProvider,
-  useQuery,
-  gql
+  useQuery,  useMutation
 } from "@apollo/client";
 
 
-const client = new ApolloClient({
-  uri: 'https://business-manager-service.azurewebsites.net/graphql?fbclid=IwAR0rSY7f2xB2BcZ9sEHqSOcOWQWeeIyF0fImB3UKJn-4258Q6ZSMChWWkME',
-  cache: new InMemoryCache()
-});
-
-const GetAll_Produits = gql`
-query Query {
-  getProducts {
-    id
-    
-  }
-}
-`;
-
-
-
+import { DELETE_PRODUIT } from '../../Graphql/mutation/MutationProduit';
+import { GetAll_Produits } from '../../Graphql/query/Query';
+import { Button } from '@mui/material';
 
 
 const columns = [
-  { field: 'id', headerName: 'id', width: 70 },
-  { field: 'reference', headerName: 'reference', width: 130 },
-  { field: 'Quantité', headerName: 'Quantité', width: 100 },
-  { field: 'Prix',headerName: 'Prix', width: 190, },
-  { field: 'Tax',headerName: 'Tax', width: 100, },
-  { field: 'Total',headerName: 'Total', width: 150, },
+  { field: 'id', headerName: 'id', width: 220 },
+  { field: 'type', headerName: 'Type', width: 130 },  
+  { field: 'name',headerName: 'name', width: 190, },
+  { field: 'quantity', headerName: 'quantity', width: 100 },
+  { field: 'unitPrice',headerName: 'unitPrice', width: 100, },
+  { field: 'discountPercent',headerName: 'discountPercent', width: 150, },
+  { field: 'description',headerName: 'description', width: 200, },
 ];
 
-const rows = [
-  { id: 1, lastName: 'Snow', reference: 'Jon', Quantité: 35 },
-  { id: 2, lastName: 'Lannister', reference: 'Cersei', age: 42 },
-  { id: 3, lastName: 'Lannister', reference: 'Jaime', age: 45 },
-  { id: 4, lastName: 'Stark', reference: 'Arya', age: 16 },
-  { id: 5, lastName: 'Targaryen', reference: 'Daenerys', age: null },
-  { id: 6, lastName: 'Melisandre', reference: 'fouad', age: 150 },
-  { id: 7, lastName: 'Clifford', reference: 'Ferrara', age: 44 },
-  { id: 8, lastName: 'Frances', reference: 'Rossini', age: 36 },
-  { id: 9, lastName: 'Roxie', reference: 'Harvey', age: 65 },
-];
 
 const useStyle = makeStyles(Tableinfocss);
 
 export default function DataTable(props) {
+  const classes = useStyle(Tableinfocss)
 
-  function GetAllProduits() {
-    const { loading, error, data } = useQuery(GetAll_Produits);
-    const [produits, setProduits] = React.useState([]);
-    React.useEffect( () => {
-      if (data) {
-        setProduits(data.getProducts);
-      }
-    }, [data]
-  
-    );
-  
-    
-    return  (          
-      <div >
-       {produits.map((val) => {
-         return (           
-           <h1> {val.id} </h1>
-           )
-       }
-       
-       )}
-       
+  const produits = useQuery(GetAll_Produits);
+  const [deleteProd ] = useMutation(DELETE_PRODUIT);
+
+ 
+ 
+  if (produits.loading) {
+    return (
+      <div> 
+        <p>
+          loading
+        </p>
       </div>
-     
-    );
-  }  
-
-
-    const classes = useStyle(Tableinfocss)
-
-  return (
-    <ApolloProvider client={client}>
-    <Card className={classes.card}>
-    <h1 > {props.header} </h1>
+    )
+  }
+  if (produits.error) {
+    return(
+      <div>
+        <p>
+          message d'erreur
+        </p>
+      </div>
+    )
+  }
     
-    <DataGrid
-        rows={rows}
-        columns={columns}
-        
-        rowsPerPageOptions={[5]}
-        checkboxSelection
-      />
 
-      
-    </Card>
+  return (    
+     <div >
+     <h1 > {props.header} </h1>
+     { produits.data !== undefined && produits.data.getProducts.map((p) => {
+       return (
+         <div>
+           {p.reference}
+           <Button
+            onClick={() =>{
+              deleteProd({variables: {id: p.id}});
+            }
+            }
+           >
+             supprimer
+           </Button>
+         </div>
+       )
+        })}
+      </div>
     
-    <GetAllProduits />
-    </ApolloProvider>
   );
 }
     
