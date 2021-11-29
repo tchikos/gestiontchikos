@@ -10,7 +10,7 @@ import {
 
 import Produitcss from '../../assets/js/views/stock/Produitcss';
 
-import { ADD_PRODUIT } from '../../Graphql/Mutation';
+import { ADD_PRODUIT } from '../../Graphql/mutation/MutationProduit';
 
 
 const useStyle = makeStyles(Produitcss)

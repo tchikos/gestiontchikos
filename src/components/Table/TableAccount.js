@@ -11,7 +11,7 @@ import {
 
 
 
-import { GetAll_Produits } from '../../Graphql/Query';
+import { GetAll_Produits } from '../../Graphql/query/Query';
 
 
 const columns = [
@@ -52,21 +52,19 @@ export default function DataTable(props) {
   }
     
 
-  return (
-    <div>  
+  return (    
      <div >
      <Card className={classes.card}>
      <h1 > {props.header} </h1>
       <DataGrid
         rows={ produits.data !== undefined && produits.data.getProducts.map((p) => ({ ...p, }))}
-        columns={columns}
-        
-        rowsPerPageOptions={[7]}
+        columns={columns}       
+        rowsPerPageOptions={[5]}
         checkboxSelection
       />
       </Card>
       </div>
-    </div>
+    
   );
 }
     
